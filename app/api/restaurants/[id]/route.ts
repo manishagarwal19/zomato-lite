@@ -49,12 +49,12 @@ export async function GET(
     WHERE restaurant_id = ${restaurantId}
   `;
 
-  const allReviews = await sql`
+  const allReviews = (await sql`
     SELECT id, rating, comment, created_at
     FROM reviews
     WHERE restaurant_id = ${restaurantId}
     ORDER BY created_at DESC
-  `;
+  `) as ReviewRow[];
 
   const totalReviews = stats[0].total;
   const hasReviews = totalReviews > 0;
